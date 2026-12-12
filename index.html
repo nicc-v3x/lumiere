@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUMIÈRE Skincare Boutique | Skincare escolhido com cuidado</title>
+  <meta name="description" content="Coleção enxuta de skincare para o rosto, com indicação pessoal pelo WhatsApp. Projeto fictício de portfólio.">
+  <meta name="theme-color" content="#FBF0E4">
+  <link rel="canonical" href="https://lumiere.exemplo/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icone-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://lumiere.exemplo/">
+  <meta property="og:title" content="LUMIÈRE Skincare Boutique">
+  <meta property="og:description" content="Coleção enxuta de skincare para o rosto, com indicação pessoal pelo WhatsApp.">
+  <meta property="og:image" content="https://lumiere.exemplo/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"OnlineStore","name":"LUMIÈRE Skincare Boutique","url":"https://lumiere.exemplo/","image":"https://lumiere.exemplo/img/og.jpg","telephone":"+55-00-90000-0000","description":"Projeto conceitual de portfólio. Coleção enxuta de skincare para o rosto, com indicação pelo WhatsApp.","areaServed":"BR"}
+  </script>
+  <link rel="preload" href="fontes/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/bodoni-italico.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      // abertura: uma vez por visita; não aparece com "reduzir movimento" nem em link direto para uma seção
+      if (location.hash.length > 1 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      try { if (sessionStorage.getItem('abertura-vista')) return; sessionStorage.setItem('abertura-vista', '1'); } catch (e) {}
+      d.classList.add('intro', 'intro-espera', 'pos-abertura');
+      setTimeout(function () { d.classList.remove('intro', 'intro-espera'); }, 8000); // garantia se o script falhar
+    })(document.documentElement);
+  </script>
+</head>
+<body data-tone="cream">
+
+  <!-- abertura: uma gota de sérum cai e enche o nome -->
+  <div class="abertura" id="abertura">
+    <div class="abr-palco" aria-hidden="true">
+      <svg class="abr-svg" viewBox="0 0 1000 380" focusable="false">
+        <defs>
+          <clipPath id="abrRecorte"><text class="abr-txt" x="508" y="270">LUMIÈRE</text></clipPath>
+          <linearGradient id="abrSerum" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="290">
+            <stop offset="0" stop-color="#D39A52"/><stop offset=".45" stop-color="#9A4D2E"/><stop offset="1" stop-color="#4A2416"/>
+          </linearGradient>
+          <linearGradient id="abrLuz" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <text class="abr-txt abr-vidro" x="508" y="270">LUMIÈRE</text>
+        <g clip-path="url(#abrRecorte)">
+          <g class="abr-nivel">
+            <path class="abr-onda abr-onda-fundo" d="M-400 286 q50 -11 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V640 H-400Z"/>
+            <path class="abr-onda" d="M-400 292 q50 -11 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V640 H-400Z"/>
+          </g>
+          <rect class="abr-brilho" x="0" y="80" width="170" height="220" fill="url(#abrLuz)"/>
+        </g>
+        <ellipse class="abr-anel" cx="500" cy="284" rx="34" ry="7"/>
+        <ellipse class="abr-anel abr-anel-2" cx="500" cy="284" rx="34" ry="7"/>
+        <path class="abr-gota" d="M500 0C500 0 484 27 484 40a16 16 0 0 0 32 0C516 27 500 0 500 0Z" fill="url(#abrSerum)"/>
+      </svg>
+      <p class="abr-frase">skincare escolhido com cuidado</p>
+    </div>
+    <button class="abr-pular" type="button">Pular</button>
+  </div>
+
+  <div class="topbar">Atendimento de segunda a sábado, das 9h às 18h · Frete grátis acima de R$ 250</div>
+
+  <header class="site-header" id="header">
+    <a class="logo" href="#inicio" aria-label="LUMIÈRE, início">LUMIÈRE</a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#colecao">Coleção</a>
+      <a href="#pedir">Como pedir</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-solid btn-small wa" aria-label="Falar no WhatsApp" data-msg="Oi! Vim pelo site da LUMIÈRE e queria uma indicação de produto." href="#contato">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Falar no WhatsApp</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- 2. HERO -->
+    <section class="hero" id="inicio" data-tone="cream">
+      <div class="hero-copy">
+        <p class="eyebrow">Skincare selecionado, atendimento pessoal</p>
+        <h1>Skincare escolhido com cuidado, <em>indicado por quem responde de verdade.</em></h1>
+        <p class="lead">Uma coleção enxuta de limpeza, tônico, sérum, hidratante, protetor e máscara. Conte sua rotina no WhatsApp e a gente indica o que faz sentido para você, sem compromisso.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid wa" data-msg="Oi! Vim pelo site da LUMIÈRE e queria uma indicação de produto." href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir indicação no WhatsApp</a>
+          <a class="btn btn-line" href="#colecao">Ver a coleção</a>
+        </div>
+        <p class="micro">Resposta em poucos minutos, de segunda a sábado.</p>
+      </div>
+      <figure class="hero-photo">
+        <img src="img/hero.webp" alt="Mulher segurando um frasco de sérum LUMIÈRE junto ao rosto" width="1400" height="1754" fetchpriority="high">
+      </figure>
+    </section>
+
+    <!-- 3. FAIXA DE CONFIANÇA -->
+    <section class="trust" id="confianca" data-tone="cream" aria-label="Por que confiar">
+      <ul class="trust-list">
+        <li class="reveal">
+          <svg class="ico-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>
+          <p>Atendimento de verdade</p>
+        </li>
+        <li class="reveal">
+          <svg class="ico-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>
+          <p>Compra segura</p>
+        </li>
+        <li class="reveal">
+          <svg class="ico-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg>
+          <p>Entrega com rastreio</p>
+        </li>
+        <li class="reveal">
+          <svg class="ico-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg>
+          <p>7 dias para desistir</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. CATEGORIAS -->
+    <section class="section" id="categorias" data-tone="cream">
+      <header class="section-head reveal">
+        <p class="eyebrow">Por onde começar</p>
+        <h2>O que você procura <em>hoje?</em></h2>
+      </header>
+      <div class="cats">
+        <a class="cat reveal" href="#colecao">
+          <img src="img/cat-limpeza.webp" alt="Espuma de gel de limpeza sobre a pele" width="800" height="800" loading="lazy">
+          <h3>Limpeza</h3><p>O primeiro passo de uma rotina leve.</p>
+        </a>
+        <a class="cat reveal" href="#colecao">
+          <img src="img/cat-serum.webp" alt="Gota de sérum dourado sobre a pele" width="800" height="800" loading="lazy">
+          <h3>Sérum</h3><p>Cuidado concentrado para o dia a dia.</p>
+        </a>
+        <a class="cat reveal" href="#colecao">
+          <img src="img/cat-hidratacao.webp" alt="Textura de creme hidratante sobre a pele" width="800" height="800" loading="lazy">
+          <h3>Hidratação</h3><p>Conforto para a pele ao longo do dia.</p>
+        </a>
+        <a class="cat reveal" href="#colecao">
+          <img src="img/cat-protecao.webp" alt="Textura de protetor solar sobre a pele" width="800" height="800" loading="lazy">
+          <h3>Proteção</h3><p>Cuidado para o dia, sob o sol.</p>
+        </a>
+      </div>
+      <p class="after-note reveal">Não sabe por onde começar? <a class="inline-link wa" data-msg="Oi! Não sei por onde começar. Pode me ajudar a montar uma rotina?" href="#contato">Peça ajuda no WhatsApp</a>.</p>
+    </section>
+
+    <!-- 5. COLEÇÃO -->
+    <section class="section" id="colecao" data-tone="peach">
+      <header class="section-head reveal">
+        <p class="eyebrow">A coleção</p>
+        <h2>Os essenciais da <em>LUMIÈRE</em></h2>
+        <p class="sub">Seis produtos pensados para funcionar juntos ou separados.</p>
+      </header>
+      <div class="products">
+        <article class="product reveal">
+          <div class="p-img"><img src="img/prod-gel.webp" alt="Frasco de gel de limpeza sobre pedra travertino, com uma gota de gel" width="900" height="1117" loading="lazy"></div>
+          <div class="p-top"><h3>Gentle Cleanser</h3><span class="price">R$ 89,90</span></div>
+          <p class="p-format">Gel de limpeza · 150 ml</p>
+          <p class="p-text">Limpeza suave para começar e terminar o dia.</p>
+          <p class="p-for"><b>Indicado para:</b> primeiro passo da rotina, manhã e noite.</p>
+          <a class="btn btn-solid btn-block wa" data-msg="Oi! Tenho interesse no Gentle Cleanser." href="#contato">Quero este<span class="long">&nbsp;produto</span></a>
+        </article>
+        <article class="product reveal">
+          <div class="p-img"><img src="img/prod-tonico.webp" alt="Frasco de tônico em spray sobre pedra travertino, com gotas de água" width="900" height="1117" loading="lazy"></div>
+          <div class="p-top"><h3>Dew Mist</h3><span class="price">R$ 79,90</span></div>
+          <p class="p-format">Tônico em spray · 100 ml</p>
+          <p class="p-text">Um borrifo leve entre a limpeza e o sérum.</p>
+          <p class="p-for"><b>Indicado para:</b> depois da limpeza, manhã e noite.</p>
+          <a class="btn btn-solid btn-block wa" data-msg="Oi! Tenho interesse no Dew Mist." href="#contato">Quero este<span class="long">&nbsp;produto</span></a>
+        </article>
+        <article class="product reveal">
+          <div class="p-img"><img src="img/prod-serum.webp" alt="Frasco de sérum com conta-gotas e uma gota dourada sobre pedra travertino" width="900" height="1117" loading="lazy"></div>
+          <div class="p-top"><h3>Radiance Serum</h3><span class="price">R$ 129,90</span></div>
+          <p class="p-format">Sérum facial · 30 ml</p>
+          <p class="p-text">Um sérum leve para o cuidado diário.</p>
+          <p class="p-for"><b>Indicado para:</b> uso diário, antes do creme.</p>
+          <a class="btn btn-solid btn-block wa" data-msg="Oi! Tenho interesse no Radiance Serum." href="#contato">Quero este<span class="long">&nbsp;produto</span></a>
+        </article>
+        <article class="product reveal">
+          <div class="p-img"><img src="img/prod-hidratante.webp" alt="Pote de hidratante aberto sobre pedra travertino" width="900" height="1117" loading="lazy"></div>
+          <div class="p-top"><h3>Velvet Cream</h3><span class="price">R$ 149,90</span></div>
+          <p class="p-format">Hidratante facial · 50 g</p>
+          <p class="p-text">Hidratação confortável, de textura macia.</p>
+          <p class="p-for"><b>Indicado para:</b> manhã e noite, depois do sérum.</p>
+          <a class="btn btn-solid btn-block wa" data-msg="Oi! Tenho interesse no Velvet Cream." href="#contato">Quero este<span class="long">&nbsp;produto</span></a>
+        </article>
+        <article class="product reveal">
+          <div class="p-img"><img src="img/prod-protetor.webp" alt="Tubo de protetor solar facial sobre pedra travertino, com uma amostra do creme" width="900" height="1117" loading="lazy"></div>
+          <div class="p-top"><h3>Daily Veil</h3><span class="price">R$ 109,90</span></div>
+          <p class="p-format">Protetor solar facial · 50 g</p>
+          <p class="p-text">Proteção leve para usar todos os dias.</p>
+          <p class="p-for"><b>Indicado para:</b> último passo da rotina da manhã.</p>
+          <a class="btn btn-solid btn-block wa" data-msg="Oi! Tenho interesse no Daily Veil." href="#contato">Quero este<span class="long">&nbsp;produto</span></a>
+        </article>
+        <article class="product reveal">
+          <div class="p-img"><img src="img/prod-mascara.webp" alt="Pote de máscara de argila rosa com pincel sobre pedra travertino" width="900" height="1117" loading="lazy"></div>
+          <div class="p-top"><h3>Rose Clay Mask</h3><span class="price">R$ 99,90</span></div>
+          <p class="p-format">Máscara de argila rosa · 60 g</p>
+          <p class="p-text">Um momento de pausa, uma ou duas vezes por semana.</p>
+          <p class="p-for"><b>Indicado para:</b> uso semanal, depois da limpeza.</p>
+          <a class="btn btn-solid btn-block wa" data-msg="Oi! Tenho interesse no Rose Clay Mask." href="#contato">Quero este<span class="long">&nbsp;produto</span></a>
+        </article>
+      </div>
+      <p class="after-note reveal">Cada pele é diferente. Veja a composição de cada produto e, em caso de dúvida, converse com um dermatologista.</p>
+      <div class="center reveal"><a class="btn btn-line wa" data-msg="Oi! Quero montar minha rotina de skincare." href="#contato">Montar minha rotina no WhatsApp</a></div>
+      <p class="demo-note">Produtos, preços e imagens ilustrativos, criados para um projeto de portfólio.</p>
+    </section>
+
+    <!-- 5b. TEXTURAS -->
+    <section class="section split" id="texturas" data-tone="cream">
+      <figure class="split-photo split-photo--fit reveal">
+        <img src="img/texturas.webp" alt="Quatro texturas sobre as costas da mão: creme off-white, gel transparente com bolhas, sérum dourado-âmbar e argila rosa queimada" width="1100" height="1376" loading="lazy">
+      </figure>
+      <div class="split-copy">
+        <p class="eyebrow reveal">Texturas</p>
+        <h2 class="reveal">Cada produto, uma <em>sensação</em></h2>
+        <p class="body reveal">Gel leve para a limpeza, sérum dourado para o cuidado concentrado, creme macio para hidratar e argila para o ritual de fim de semana.</p>
+        <p class="body reveal">Não sabe qual textura combina com a sua pele? Conte como ela é e a gente indica.</p>
+        <a class="btn btn-solid wa reveal" data-msg="Oi! Queria ajuda para escolher a textura certa para a minha pele." href="#contato">Perguntar no WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- 6. COMO PEDIR -->
+    <section class="section split" id="pedir" data-tone="linho">
+      <figure class="split-photo split-photo--fit reveal">
+        <img src="img/tonico-retrato.webp" alt="Mulher olhando para um frasco de tônico em spray que segura ao lado do rosto" width="1400" height="2030" loading="lazy">
+      </figure>
+      <div class="split-copy">
+        <p class="eyebrow reveal">Como pedir</p>
+        <h2 class="reveal">Pedir é <em>simples</em></h2>
+        <ol class="steps">
+          <li class="reveal"><span class="num">1</span><div><h3>Escolha</h3><p>Veja a coleção ou peça uma indicação.</p></div></li>
+          <li class="reveal"><span class="num">2</span><div><h3>Converse</h3><p>Conte sua rotina e tire dúvidas com nossa equipe.</p></div></li>
+          <li class="reveal"><span class="num">3</span><div><h3>Confirme</h3><p>Combine pagamento (Pix, cartão ou link) e endereço.</p></div></li>
+          <li class="reveal"><span class="num">4</span><div><h3>Receba</h3><p>Enviamos com rastreio e acompanhamos até o pedido chegar.</p></div></li>
+        </ol>
+        <a class="btn btn-solid reveal" href="#monte">Montar meu pedido</a>
+      </div>
+    </section>
+
+    <!-- 6b. MONTE SEU PEDIDO -->
+    <section class="monte" id="monte" data-tone="cream" aria-labelledby="monteTitle">
+      <div class="monte-palco">
+        <div class="monte-cena" id="monteCena">
+          <picture>
+            <source media="(max-width: 899px)" srcset="img/pedido-fundo-leve.webp">
+            <source type="image/avif" srcset="img/pedido-fundo-nitido.avif">
+            <img class="monte-bg" src="img/pedido-fundo-nitido.webp" alt="Produtos LUMIÈRE dispostos sobre um tecido de linho" width="2400" height="1500" loading="lazy">
+          </picture>
+        </div>
+      </div>
+      <form class="monte-card reveal" id="monteForm" novalidate>
+        <p class="eyebrow">Pedido</p>
+        <h2 id="monteTitle">Monte seu pedido.</h2>
+        <p class="body">Escolha na foto ou na lista, e a mensagem chega pronta ao nosso WhatsApp, onde combinamos a entrega. Nada do que você digita fica salvo neste site.</p>
+        <p class="mkit" id="monteKit">Kit Rotina essencial: Gentle Cleanser + Velvet Cream + Daily Veil por R$&nbsp;314,90, em vez de R$&nbsp;349,70 separados.</p>
+        <fieldset class="mfield">
+          <legend><span class="mnum">1</span>Produtos</legend>
+          <div class="chips">
+          <label class="chip"><input type="checkbox" name="prod" id="p-gel" value="Gentle Cleanser"><span>Gentle Cleanser</span></label>
+          <label class="chip"><input type="checkbox" name="prod" id="p-tonico" value="Dew Mist"><span>Dew Mist</span></label>
+          <label class="chip"><input type="checkbox" name="prod" id="p-serum" value="Radiance Serum"><span>Radiance Serum</span></label>
+          <label class="chip"><input type="checkbox" name="prod" id="p-hid" value="Velvet Cream"><span>Velvet Cream</span></label>
+          <label class="chip"><input type="checkbox" name="prod" id="p-prot" value="Daily Veil"><span>Daily Veil</span></label>
+          <label class="chip"><input type="checkbox" name="prod" id="p-masc" value="Rose Clay Mask"><span>Rose Clay Mask</span></label>
+            <label class="chip"><input type="checkbox" name="prod" id="p-orient" value="Preciso de orientação"><span>Preciso de orientação</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="mfield">
+          <legend><span class="mnum">2</span>Sua pele é mais</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="pele" value="oleosa"><span>Oleosa</span></label>
+            <label class="chip"><input type="radio" name="pele" value="seca"><span>Seca</span></label>
+            <label class="chip"><input type="radio" name="pele" value="mista"><span>Mista</span></label>
+            <label class="chip"><input type="radio" name="pele" value="não sei"><span>Não sei</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="mfield">
+          <legend><span class="mnum">3</span>Como prefere receber</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="entrega" value="entrega"><span>Entrega</span></label>
+            <label class="chip"><input type="radio" name="entrega" value="retirada"><span>Retirada</span></label>
+          </div>
+        </fieldset>
+        <div class="mname">
+          <label for="monteNome">Seu nome (opcional)</label>
+          <input type="text" id="monteNome" name="nome" maxlength="40" autocomplete="given-name">
+        </div>
+        <p class="msum" id="monteSum" aria-live="polite">Nenhum produto escolhido ainda.</p>
+        <p class="mconfirm">Valor e prazo confirmados no WhatsApp.</p>
+        <p class="mprev-label">Prévia da mensagem</p>
+        <p class="mprev" id="montePrev" aria-live="polite">A mensagem aparece aqui quando você escolher um produto.</p>
+        <a class="btn btn-solid btn-block" id="monteSend" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</a>
+        <p class="mpriv"><a class="inline-link" href="#privacidade">Como tratamos seus dados</a></p>
+        <p class="mnote">Valores ilustrativos, de um projeto de portfólio.</p>
+      </form>
+    </section>
+
+    <!-- 7. NOSSA HISTÓRIA -->
+    <section class="section split split-rev folha" id="historia" data-tone="peach">
+      <div class="split-copy">
+        <p class="eyebrow reveal">Nossa história</p>
+        <h2 class="reveal">Quem está por trás da <em>LUMIÈRE</em></h2>
+        <p class="body reveal">A LUMIÈRE nasceu da vontade de simplificar o skincare. Em vez de um catálogo enorme, escolhemos poucos produtos e conversamos com cada pessoa antes da compra.</p>
+        <p class="body reveal">Acreditamos que uma boa rotina é a que cabe no seu dia. Por isso lemos os rótulos e só indicamos o que indicaríamos a alguém próximo. Do outro lado do WhatsApp sempre tem uma pessoa da nossa equipe.</p>
+        <a class="btn btn-solid wa reveal" data-msg="Oi! Queria conversar com a equipe da LUMIÈRE." href="#contato">Conversar com a equipe</a>
+      </div>
+      <figure class="split-photo reveal">
+        <img src="img/sobre.webp" alt="Retrato da fundadora sentada em uma sala de tons terrosos" width="1100" height="1375" loading="lazy">
+        <figcaption>Imagem ilustrativa.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 8. ROTINA -->
+    <section class="section folha rotina" id="rotina" data-tone="cafe">
+      <header class="section-head reveal">
+        <p class="eyebrow">Rotina</p>
+        <h2>Da manhã à <em>noite</em></h2>
+        <p class="sub">A ordem de uso dos nossos produtos. Escolha uma e ela vai pronta para o pedido.</p>
+      </header>
+      <div class="rot-grid">
+        <article class="rot rot-dia reveal">
+          <span class="rot-luz" aria-hidden="true"></span>
+          <h3>Manhã</h3>
+          <ol>
+            <li><img src="img/mini-gel.webp" alt="" width="204" height="252" loading="lazy"><div><b>Gentle Cleanser</b><span>Limpeza suave para começar o dia.</span></div></li>
+            <li><img src="img/mini-tonico.webp" alt="" width="204" height="252" loading="lazy"><div><b>Dew Mist</b><span>Um borrifo leve depois da limpeza.</span></div></li>
+            <li><img src="img/mini-hidratante.webp" alt="" width="204" height="252" loading="lazy"><div><b>Velvet Cream</b><span>Hidratação de textura macia.</span></div></li>
+            <li><img src="img/mini-protetor.webp" alt="" width="204" height="252" loading="lazy"><div><b>Daily Veil</b><span>Proteção, o último passo da manhã.</span></div></li>
+          </ol>
+          <button class="btn btn-cream montar" type="button" data-itens="p-gel p-tonico p-hid p-prot">Levar a da manhã ao pedido</button>
+        </article>
+        <article class="rot rot-noite reveal">
+          <span class="rot-luz" aria-hidden="true"></span>
+          <h3>Noite</h3>
+          <ol>
+            <li><img src="img/mini-gel.webp" alt="" width="204" height="252" loading="lazy"><div><b>Gentle Cleanser</b><span>Limpeza para terminar o dia.</span></div></li>
+            <li><img src="img/mini-tonico.webp" alt="" width="204" height="252" loading="lazy"><div><b>Dew Mist</b><span>Um borrifo antes do sérum.</span></div></li>
+            <li><img src="img/mini-serum.webp" alt="" width="204" height="252" loading="lazy"><div><b>Radiance Serum</b><span>Poucas gotas, antes do creme.</span></div></li>
+            <li><img src="img/mini-hidratante.webp" alt="" width="204" height="252" loading="lazy"><div><b>Velvet Cream</b><span>Para fechar a rotina.</span></div></li>
+          </ol>
+          <button class="btn btn-cream montar" type="button" data-itens="p-gel p-tonico p-serum p-hid">Levar a da noite ao pedido</button>
+        </article>
+      </div>
+      <p class="rot-nota reveal">Uma ou duas vezes por semana, depois da limpeza: <b>Rose Clay Mask</b>.</p>
+      <figure class="wide-photo reveal"><img src="img/tonico-rosto-largo.webp" alt="Mulher passando a mão no rosto com a pele hidratada, ao lado de um frasco de tônico em spray" width="2200" height="1465" loading="lazy"></figure>
+    </section>
+
+    <!-- 11. FAQ -->
+    <section class="section faq folha" id="duvidas" data-tone="cream">
+      <header class="faq-head reveal">
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2>Ficou com <em>alguma dúvida?</em></h2>
+        <p class="sub">Separamos as respostas que mais ajudam antes do primeiro pedido.</p>
+      </header>
+      <div class="faq-list">
+        <details class="reveal"><summary>Como sei qual produto serve para mim?</summary><p>Conte sua rotina e o que você procura. A gente indica opções. Isso não substitui a avaliação de um dermatologista.</p></details>
+        <details class="reveal"><summary>Posso comprar só um produto?</summary><p>Pode. Também montamos combinações, se você preferir.</p></details>
+        <details class="reveal"><summary>Quais as formas de pagamento?</summary><p>Pix, cartão de crédito em até 3 vezes ou link de pagamento.</p></details>
+        <details class="reveal"><summary>Qual o prazo de entrega?</summary><p>De 3 a 7 dias úteis após a confirmação do pagamento, conforme a região, com código de rastreio.</p></details>
+        <details class="reveal"><summary>Posso trocar ou devolver?</summary><p>Sim. Produto com defeito ou enviado errado, trocamos em até 30 dias após o recebimento. Compras online também podem ser desfeitas em até 7 dias após o recebimento.</p></details>
+        <details class="reveal"><summary>Os produtos servem para todos os tipos de pele?</summary><p>Cada pele reage de um jeito. Veja a composição de cada produto e, em caso de dúvida ou sensibilidade, converse com um dermatologista.</p></details>
+        <details class="reveal"><summary>Vocês enviam para todo o Brasil?</summary><p>Sim, com rastreio. Se preferir, também dá para retirar, com horário combinado no WhatsApp.</p></details>
+        <details class="reveal"><summary>O que vocês fazem com meus dados?</summary><p>Usamos seu nome e endereço só para entregar o pedido.</p></details>
+        <p class="faq-cta reveal">Não achou sua dúvida? <a class="inline-link wa" data-msg="Oi! Tenho uma pergunta que não achei no site." href="#contato">Pergunte no WhatsApp</a>.</p>
+      </div>
+    </section>
+
+    <!-- 12. CONTATO -->
+    <section class="contact folha" id="contato" data-tone="cafe">
+      <img class="contact-bg" src="img/contato.webp" alt="" width="2000" height="1333" loading="lazy">
+      <div class="contact-card reveal">
+        <p class="eyebrow">Contato</p>
+        <h2>Vamos <em>conversar?</em></h2>
+        <p class="lead">Conte o que você procura e a gente responde em poucos minutos, de segunda a sábado, das 9h às 18h. Sem compromisso.</p>
+        <a class="btn btn-solid btn-lg wa" data-msg="Oi! Vim pelo site e queria ajuda para escolher meus produtos." href="#">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp
+        </a>
+        <ul class="contact-info">
+          <li><b>WhatsApp</b> <span id="waShown">(00) 90000-0000</span></li>
+          <li><b>Instagram</b> @lumiere.skincare</li>
+          <li><b>Atendimento</b> online, envio para todo o Brasil ou retirada combinada</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer folha" data-tone="cafe">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="#inicio">LUMIÈRE</a>
+        <p>Skincare escolhido com cuidado.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#colecao">Coleção</a>
+        <a href="#pedir">Como pedir</a>
+        <a href="#historia">Nossa história</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#privacidade">Privacidade</a>
+      </nav>
+    </div>
+    <section class="footer-privacy" id="privacidade" aria-labelledby="privTitle">
+      <h2 id="privTitle">Como tratamos seus dados</h2>
+      <p>Os dados digitados no pedido não são enviados a nós por este site. Servem só para montar a mensagem, que você envia pelo WhatsApp. Nada do que você digita fica salvo aqui.</p>
+    </section>
+    <p class="footer-note">Projeto conceitual criado por Nicollas Silva. Marca, produtos, preços e contato fictícios. Imagens ilustrativas.</p>
+  </footer>
+
+  <div class="wa-float" id="waFloat">
+    <p class="wa-bubble" id="waBubble" hidden>Oi! Posso te ajudar a escolher?</p>
+    <a class="btn btn-solid wa" data-msg="Oi! Vim pelo site da LUMIÈRE e queria ajuda para escolher." href="#contato" aria-label="Fale com a gente no WhatsApp">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Fale com a gente</span>
+    </a>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.500"/></g></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.500 7.500L12 3l8.500 4.500v9L12 21l-8.500-4.500z"/><path d="M3.500 7.500L12 12l8.500-4.500M12 12v9"/></g></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4.500 11.500 9 16"/><path d="M4.500 11.500H15a4.500 4.500 0 010 9h-3"/></g></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h13l-3.500-3.500M19 15H6l3.500 3.500"/></g></symbol>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
