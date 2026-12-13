@@ -42,8 +42,8 @@ section[data-tone="peach"]   { --accent: #8E4528; }
 section[data-tone="apricot"], section[data-tone="linho"] { --accent: #7A3B21; color: #33200F; }
 
 img { display: block; max-width: 100%; height: auto; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -0.01em; }
-p { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }
@@ -375,10 +375,6 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.1; }
   .wa-float .btn { width: 56px; padding: 0; min-height: 56px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
-}
 
 
 /* ============ efeitos e texturas ============ */
@@ -560,4 +556,26 @@ html.intro-espera .hero-copy > *, html.intro-espera .hero h1 .hw, html.intro-esp
 @media (max-width: 600px) {
   .contact { padding-top: calc(66.7vw - 28px); }
   .contact-bg { height: 66.7vw; object-position: 50% 50%; }
+}
+
+/* link para pular direto ao conteúdo: só aparece com o foco do teclado */
+.skip { position: fixed; left: 12px; top: 12px; z-index: 300; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--cream); color: var(--ink); border: 1px solid rgba(154, 77, 46, 0.35); font-size: 1rem; font-weight: 500; text-decoration: none; }
+.skip:not(:focus-visible) { opacity: 0; pointer-events: none; transform: translateY(-200%); }
+main:focus { outline: none; }
+
+/* botão flutuante sai de cena no hero e no contato */
+.wa-float { transition: opacity .45s ease, visibility 0s; }
+.js .wa-float.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s .45s; }
+
+/* reduzir movimento: sem deslocamento, escala, entrada ou rolagem suave; cor, borda e foco seguem curtos */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  html { scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .reveal, .js main h2.tw .hw, .menu-btn span, .cat img, .p-img img, .alvo polygon, .faq-list details::details-content { transition: none !important; }
+  .cat:hover img, .product:hover .p-img img { transform: none; }
+  em, .eyebrow, .ico-lg, .num, .btn, .nav a, .site-header, .chip span, .mname input { transition-property: color, background-color, border-color, outline-color, box-shadow !important; transition-duration: .2s !important; transition-delay: 0s !important; }
+  .peca, .luz, .nome { transition-property: opacity !important; transition-duration: .2s !important; transition-delay: 0s !important; }
+  .wa-float { transition: opacity .2s ease, visibility 0s !important; }
+  .js .wa-float.is-hidden { transition: opacity .2s ease, visibility 0s .2s !important; }
 }

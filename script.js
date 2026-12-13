@@ -268,9 +268,17 @@ const CONTORNOS = {
     const open = nav.classList.toggle('open');
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    if (open) nav.querySelector('a').focus(); // teclado e leitor de tela entram no menu
   });
   nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
-  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); btn.focus(); }
+  });
+
+  // saiu do cabeçalho com Tab: fecha o menu para ele não cobrir o que está em foco
+  btn.parentElement.addEventListener('focusout', function (e) {
+    if (e.relatedTarget && !btn.parentElement.contains(e.relatedTarget)) closeMenu();
+  });
 
   // entrada suave dos blocos
   const reveals = doc.querySelectorAll('.reveal');
@@ -285,16 +293,36 @@ const CONTORNOS = {
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  // balão do botão flutuante: aparece uma vez, depois de alguns segundos
+  // botão flutuante: some no hero e no contato, onde o WhatsApp já está à vista
+  const flutua = doc.getElementById('waFloat');
   const bubble = doc.getElementById('waBubble');
   let seen = false;
   try { seen = sessionStorage.getItem('lumiere-bubble') === '1'; } catch (e) {}
-  if (bubble && !seen) {
-    setTimeout(function () {
-      bubble.hidden = false;
-      setTimeout(function () { bubble.hidden = true; }, 7000);
-      try { sessionStorage.setItem('lumiere-bubble', '1'); } catch (e) {}
-    }, 6000);
+  let pronto = false;
+  // o balão segue o botão: só aparece (uma vez) quando o botão está visível
+  function balao() {
+    if (!bubble || seen || !pronto || flutua.classList.contains('is-hidden')) return;
+    seen = true;
+    bubble.hidden = false;
+    setTimeout(function () { bubble.hidden = true; }, 7000);
+    try { sessionStorage.setItem('lumiere-bubble', '1'); } catch (e) {}
+  }
+  setTimeout(function () { pronto = true; balao(); }, 6000);
+
+  const hero = doc.getElementById('inicio');
+  const contato = doc.getElementById('contato');
+  if ('IntersectionObserver' in window) {
+    const aVista = { inicio: true, contato: false };
+    const olhar = function (entries) {
+      entries.forEach(function (e) { aVista[e.target.id] = e.isIntersecting; });
+      flutua.classList.toggle('is-hidden', aVista.inicio || aVista.contato);
+      balao();
+    };
+    // hero conta enquanto ainda ocupa a metade de cima da tela
+    new IntersectionObserver(olhar, { rootMargin: '0px 0px -50% 0px' }).observe(hero);
+    new IntersectionObserver(olhar).observe(contato);
+  } else {
+    flutua.classList.remove('is-hidden');
   }
 })();
 

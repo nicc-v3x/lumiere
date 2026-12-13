@@ -36,6 +36,7 @@
   </script>
 </head>
 <body data-tone="cream">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- abertura: uma gota de sérum cai e enche o nome -->
   <div class="abertura" id="abertura">
@@ -83,7 +84,7 @@
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </header>
 
-  <main>
+  <main id="conteudo" tabindex="-1">
     <!-- 2. HERO -->
     <section class="hero" id="inicio" data-tone="cream">
       <div class="hero-copy">
@@ -412,7 +413,7 @@
     <p class="footer-note">Projeto conceitual criado por Nicollas Silva. Marca, produtos, preços e contato fictícios. Imagens ilustrativas.</p>
   </footer>
 
-  <div class="wa-float" id="waFloat">
+  <div class="wa-float is-hidden" id="waFloat">
     <p class="wa-bubble" id="waBubble" hidden>Oi! Posso te ajudar a escolher?</p>
     <a class="btn btn-solid wa" data-msg="Oi! Vim pelo site da LUMIÈRE e queria ajuda para escolher." href="#contato" aria-label="Fale com a gente no WhatsApp">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Fale com a gente</span>
