@@ -550,3 +550,13 @@ html.intro-espera .hero-copy > *, html.intro-espera .hero h1 .hw, html.intro-esp
 @media (max-width: 899px) {
   .topbar, .micro, .p-format, .p-for, .demo-note, .monte-card .mkit, .monte-card .mnote, .mkit, .mnote, .footer .footer-note { font-size: 1rem; }
 }
+
+/* contato no celular: a foto aparece inteira (sem recorte ampliado) e o cartão entra por baixo dela */
+@media (max-width: 1100px) {
+  .contact { padding-top: calc(66.7vw - 36px); }
+  .contact-bg { height: 66.7vw; object-fit: cover; object-position: 50% 50%; }
+}
+@media (max-width: 600px) {
+  .contact { padding-top: calc(66.7vw - 28px); }
+  .contact-bg { height: 66.7vw; object-position: 50% 50%; }
+}
