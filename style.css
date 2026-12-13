@@ -384,7 +384,8 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.1; }
 /* ============ efeitos e texturas ============ */
 
 /* textura de fundo: grão fino e trama de linho, fixos, bem leves. Não pegam clique. */
-body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; }
+/* altura de sobra: no celular a tela cresce quando a barra do navegador some, e com inset: 0 sobrava uma faixa sem textura embaixo */
+body::before, body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: calc(100vh + 120px); height: calc(100lvh + 120px); pointer-events: none; }
 body::before {
   z-index: 90; opacity: .5;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .23  0 0 0 0 .15  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
