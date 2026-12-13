@@ -10,7 +10,7 @@ Caminhos relativos a `BRIEFINGS/estetica-facial-portfolio-fotos/`, salvo indica√
 
 | Arquivo em img/ | Original |
 |---|---|
-| hero.webp | `SAIDA/sarda-novo/fotos/escolhidas/produtos/Gemini_Generated_Image (27).jpeg` |
+| hero.webp, hero-700.webp, hero-1000.webp | `SAIDA/sarda-novo/fotos/escolhidas/produtos/Gemini_Generated_Image (27).jpeg` |
 | texturas.webp | `SAIDA/sarda-novo/fotos/escolhidas/produtos/Gemini_Generated_Image (26).jpeg` |
 | cat-limpeza.webp | `escolhidas/24-textura-gel.jpg` |
 | cat-serum.webp | `escolhidas/26-textura-serum.jpg` |
